@@ -49,6 +49,13 @@ public abstract class KeyboardHandlerMixin {
 		Options options = Minecraft.getInstance().options;
 		boolean isTab = event.shortcutKey() == TAB;
 
+		if (isTab && options.keySwapOffhand.matches(event)) {
+			LOGGER.info("[TabFix] Tab -> offhand swap");
+			// checkHotbarKeyPressed handles both the offhand key and hotbar keys on the hovered slot
+			((AbstractContainerScreenAccessor) container).tabfixmod$checkHotbarKeyPressed(event);
+			return true;
+		}
+
 		if (options.keyPlayerList.matches(event)) {
 			if (isTab) {
 				return original.call(screen, event); // default setup: vanilla behaviour
@@ -82,7 +89,7 @@ public abstract class KeyboardHandlerMixin {
 			&& event.shortcutKey() == TAB
 			&& minecraft.gui.screen() instanceof AbstractContainerScreen<?> screen
 			&& !tabfixmod$isTyping(screen)
-			&& !minecraft.options.keyPlayerList.matches(event)) {
+			&& (!minecraft.options.keyPlayerList.matches(event) || minecraft.options.keySwapOffhand.matches(event))) {
 			return; // Tab is a hotbar key here, not navigation: stay in mouse mode
 		}
 		original.call(minecraft, type);
