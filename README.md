@@ -30,3 +30,4 @@ The mod jar is `build/libs/tabfixmod-<version>.jar`.
 - Text boxes (search, rename) with focus get keys as normal.
 
 It also stops Tab from switching the game into keyboard-input mode in inventories. In that mode 26.4 ignores mouse hover on slots, so the swap would hit the keyboard-focused slot instead of the hovered one.
+
